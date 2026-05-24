@@ -110,11 +110,14 @@ ln -sf ~/code/lanshu-wiki-skill/SKILL.md ~/.claude/skills/wiki/SKILL.md
 #### 场景 A：个人知识库
 
 ```bash
-# 复制 starter 骨架到 ~/wiki
-cp -r ~/code/lanshu-wiki-skill/examples/wiki-starter ~/wiki
+# 建五层目录骨架
+mkdir -p ~/wiki/{raw,sources,entities,concepts,syntheses,reports,assets}
 
 # 把权威 schema 放进去
 cp ~/code/lanshu-wiki-skill/schema/wiki-personal-CLAUDE.md ~/wiki/CLAUDE.md
+
+# 初始化必备文件
+cd ~/wiki && echo "# Wiki Index" > index.md && echo "# Wiki Log" > log.md && echo "# Wiki Inbox" > inbox.md
 ```
 
 打开 Claude Code，说一句"添加到 wiki <文章 URL>"或"/wiki ingest <URL>"即可开始。
@@ -162,13 +165,6 @@ lanshu-wiki-skill/
 ├── schema/
 │   ├── wiki-personal-CLAUDE.md    # 个人知识库 schema（基于 Karpathy 模式，五层目录）
 │   └── wiki-code-repo-SCHEMA.md   # 代码仓库 wiki schema（三层目录 + 双层导览）
-├── examples/
-│   └── wiki-starter/              # 空的 wiki 骨架（clone 后 cp 即可用）
-│       ├── index.md
-│       ├── log.md
-│       ├── inbox.md
-│       ├── CLAUDE.md              # 指向权威 schema
-│       └── {raw,sources,entities,concepts,syntheses,reports,assets,scripts}/
 ├── LICENSE                        # MIT
 ├── README.md                      # 中文（你正在看的）
 └── README.en.md                   # English

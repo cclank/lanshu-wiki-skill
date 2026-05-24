@@ -94,12 +94,20 @@ B) 代码仓库 wiki —— 跟踪一个开源项目的源码架构（code-repo 
 SKILL_ROOT="${SKILL_ROOT:-$HOME/code/lanshu-wiki-skill}"
 WIKI_ROOT="$HOME/wiki"  # 或用户指定的路径
 
-# 用 starter 骨架 + 权威 schema
-cp -r "$SKILL_ROOT/examples/wiki-starter/" "$WIKI_ROOT"
+# 建立五层目录骨架
+mkdir -p "$WIKI_ROOT"/{raw,sources,entities,concepts,syntheses,reports,assets}
+
+# 复制权威 schema
 cp "$SKILL_ROOT/schema/wiki-personal-CLAUDE.md" "$WIKI_ROOT/CLAUDE.md"
+
+# 初始化必备文件
+cd "$WIKI_ROOT"
+echo "# Wiki Index" > index.md
+echo "# Wiki Log" > log.md
+echo "# Wiki Inbox" > inbox.md
 ```
 
-code-repo 模式同理，模板换成 `wiki-code-repo-SCHEMA.md`，目标改为 `<wiki-root>/SCHEMA.md`。
+code-repo 模式同理：目录建 `{concepts,entities,changelog}` 三层，schema 复制 `wiki-code-repo-SCHEMA.md` 到 `<wiki-root>/SCHEMA.md`。
 
 ### 4.3 引导用户填模板里的 ⚠️ 字段
 

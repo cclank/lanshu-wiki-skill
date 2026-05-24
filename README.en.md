@@ -110,11 +110,14 @@ ln -sf ~/code/lanshu-wiki-skill/SKILL.md ~/.claude/skills/wiki/SKILL.md
 #### Scenario A: Personal knowledge base
 
 ```bash
-# Copy the starter skeleton to ~/wiki
-cp -r ~/code/lanshu-wiki-skill/examples/wiki-starter ~/wiki
+# Create the 5-layer directory skeleton
+mkdir -p ~/wiki/{raw,sources,entities,concepts,syntheses,reports,assets}
 
 # Drop in the authoritative schema
 cp ~/code/lanshu-wiki-skill/schema/wiki-personal-CLAUDE.md ~/wiki/CLAUDE.md
+
+# Initialize the essential files
+cd ~/wiki && echo "# Wiki Index" > index.md && echo "# Wiki Log" > log.md && echo "# Wiki Inbox" > inbox.md
 ```
 
 Open Claude Code and say "add to wiki <article URL>" or "/wiki ingest <URL>" to begin.
@@ -162,13 +165,6 @@ lanshu-wiki-skill/
 ├── schema/
 │   ├── wiki-personal-CLAUDE.md    # Personal KB schema (Karpathy pattern, 5-layer)
 │   └── wiki-code-repo-SCHEMA.md   # Code repo wiki schema (3-layer + dual-audience guides)
-├── examples/
-│   └── wiki-starter/              # Empty wiki skeleton (cp and go)
-│       ├── index.md
-│       ├── log.md
-│       ├── inbox.md
-│       ├── CLAUDE.md              # Points to authoritative schema
-│       └── {raw,sources,entities,concepts,syntheses,reports,assets,scripts}/
 ├── LICENSE                        # MIT
 ├── README.md                      # 中文
 └── README.en.md                   # English (you are here)
